@@ -4,7 +4,7 @@
 
 This repository is a small macOS command-line image generator. The main implementation is `source_to_zhuyin_image.m`, an Objective-C source file that uses AppKit to render Chinese text with zhuyin annotations into a JPEG. `source.txt` is the default input sample, and `output-*.jpg` files are generated image artifacts. `Makefile` contains the build, run, and cleanup targets.
 
-Keep new source files at the repository root unless the project grows enough to justify directories such as `src/`, `tests/`, or `fixtures/`. Do not commit generated binaries or generated images unless they are intentional examples.
+Keep new source files at the repository root unless the project grows enough to justify directories such as `src/`, `tests/`, or `fixtures/`. Do not commit generated binaries or generated images unless they are intentional examples. `examples/example.jpg` is the committed reference output image and may be updated when rendering changes intentionally.
 
 ## Build, Test, and Development Commands
 

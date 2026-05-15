@@ -13,6 +13,7 @@
 - 保留數字、標點、空白與換行。
 - 輸出檔名格式為 `output-yyyymmdd-random.jpg` 的 JPG 圖片。
 - 內建預設範例輸入 `source.txt`。
+- 提供範例輸出圖 `examples/example.jpg` 供參考。
 
 ## 適合場景
 
@@ -38,6 +39,8 @@
 ├── AGENTS.md
 ├── Makefile
 ├── README.MD
+├── examples/
+│   └── example.jpg
 ├── source.txt
 ├── source_to_zhuyin_image.m
 └── tests/
@@ -47,6 +50,7 @@
 - `source_to_zhuyin_image.m`：主要程式碼，負責注音轉換與圖片繪製。
 - `source.txt`：預設輸入文字檔。
 - `output-*.jpg`：產生的圖片檔，執行後自動建立，不建議提交。
+- `examples/example.jpg`：可提交的範例輸出圖，用來展示預期結果。
 - `Makefile`：提供建置、執行與清理指令。
 - `tests/run_tests.sh`：CLI 與圖片產生流程的 smoke tests。
 - `.gitignore`：排除編譯產物與產生的圖片。
