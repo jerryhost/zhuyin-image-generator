@@ -190,6 +190,23 @@ static CGFloat TextWidth(NSString *text, NSFont *font) {
     return [text sizeWithAttributes:@{NSFontAttributeName: font}].width;
 }
 
+static void DrawRubyGlyph(NSString *glyph, CGFloat x, CGFloat y, NSFont *font, NSColor *color) {
+    if ([glyph isEqualToString:@"ㄧ"]) {
+        [color setStroke];
+        NSBezierPath *path = [NSBezierPath bezierPath];
+        CGFloat centerY = y + font.pointSize * 0.45;
+        CGFloat leftX = x + font.pointSize * 0.1;
+        CGFloat rightX = x + font.pointSize * 0.9;
+        [path moveToPoint:NSMakePoint(leftX, centerY)];
+        [path lineToPoint:NSMakePoint(rightX, centerY)];
+        [path setLineWidth:2.0];
+        [path stroke];
+        return;
+    }
+
+    DrawText(glyph, x, y, font, color);
+}
+
 static void SplitZhuyin(NSString *zhuyin, NSMutableArray<NSString *> *letters, NSString **tone) {
     *tone = @"";
     for (NSUInteger i = 0; i < [zhuyin length]; i++) {
@@ -212,7 +229,7 @@ static void DrawRuby(NSString *zhuyin, CGFloat x, CGFloat y, CGFloat bodyHeight,
     CGFloat topY = y + (bodyHeight + totalHeight) / 2.0 - lineHeight;
 
     for (NSUInteger i = 0; i < [letters count]; i++) {
-        DrawText(letters[i], x, topY - (CGFloat)i * lineHeight, font, color);
+        DrawRubyGlyph(letters[i], x, topY - (CGFloat)i * lineHeight, font, color);
     }
 
     if ([tone length] > 0) {
